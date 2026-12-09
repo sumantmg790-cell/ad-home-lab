@@ -27,13 +27,15 @@ I wanted to practise the things I do on a service desk, like resetting passwords
 ## Layout
 
 ```mermaid
-flowchart LR
-    NET([Internet]) --- NAT[NAT adapter]
-    NAT --- DC
-    subgraph LAB["Internal network: labnet (192.168.10.0/24)"]
-        DC["DC01<br/>192.168.10.10<br/>AD DS, DNS, DHCP"]
-        CL["CLIENT01<br/>DHCP: 192.168.10.100 to .200<br/>Windows 11 Enterprise"]
-        DC <--> CL
+flowchart TB
+    NET([Internet]) --> NAT["NAT adapter<br/>10.0.2.15"]
+    NAT --> DC
+ 
+    subgraph LAB["Internal network: labnet, 192.168.10.0/24"]
+        direction TB
+        DC["DC01<br/>192.168.10.10 (static)<br/>AD DS, DNS, DHCP"]
+        CL["CLIENT01<br/>192.168.10.100 (DHCP lease)<br/>Windows 11 Enterprise"]
+        DC -->|"DHCP and DNS"| CL
     end
 ```
 
